@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#090d18">
   <title>OsonPulTopp</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,166 +12,110 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand-mark">₿</div>
+    <div class="brand-text"><div class="brand-name">OsonPul<span>Topp</span></div><div class="brand-sub">DAROMAD OLISH PLATFORMASI</div></div>
+    <div class="avatar" id="avatar">O</div>
+  </header>
 
-    <header class="topbar">
-      <div class="brand-mark">₿</div>
-      <div class="brand-text">
-        <div class="brand-name">OsonPul<span>Topp</span></div>
-        <div class="brand-sub">DAROMAD OLISH PLATFORMASI</div>
-      </div>
-      <div class="avatar" id="avatar">O</div>
-    </header>
-
-    <section class="welcome">
-      <div>
-        <span class="welcome-label">XUSH KELIBSIZ 👋</span>
-        <h1>Bugun ham <span>daromad</span> oling!</h1>
-        <p>Topshiriqlarni bajaring va bonuslar yig‘ing.</p>
-      </div>
-      <div class="welcome-icon">✨</div>
+  <main>
+    <section class="page active" data-page="home">
+      <section class="welcome">
+        <div><span class="welcome-label">XUSH KELIBSIZ 👋</span><h1>Bugun ham <span>imkoniyat</span> sizniki!</h1><p>Bonuslar, topshiriqlar va do‘stlar taklifi.</p></div>
+        <div class="welcome-icon">✨</div>
+      </section>
+      <section class="balance-card">
+        <div class="balance-top"><span>UMUMIY BALANS</span><span class="live-dot">● FAOL</span></div>
+        <div class="balance-number"><span id="balance">0</span><small>UZS</small></div>
+        <div class="balance-bottom"><span>💰 Sizning hisobingiz</span><span>OsonPulTopp</span></div>
+        <div class="balance-decoration"></div>
+      </section>
+      <section class="stats-grid">
+        <div class="stat-card"><div class="stat-icon gold-icon">👥</div><div><small>Taklif qilinganlar</small><b id="referrals">0</b></div></div>
+        <div class="stat-card"><div class="stat-icon green-icon">🏆</div><div><small>Reytingdagi o‘rningiz</small><b id="myRank">—</b></div></div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><div><span class="section-label">BUGUNGI MUKOFOT</span><h2>Kunlik bonus</h2><p>Har kuni kirib bonusni oling</p></div><div class="heading-icon">🎁</div></div>
+        <div class="bonus-card"><div><b>+100 so‘m</b><small>Har kuni bir marta</small></div><button class="primary-btn" id="dailyBonusBtn">Bonusni olish <span>→</span></button></div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><div><span class="section-label">OMAD SIZ TOMONDA</span><h2>Haftalik baraban</h2><p>Har 7 kunda bir marta imkoniyat</p></div><div class="heading-icon">🎡</div></div>
+        <div class="spin-card">
+          <div class="wheel-wrap"><div class="wheel" id="wheel"><span class="wheel-label l1">50</span><span class="wheel-label l2">100</span><span class="wheel-label l3">200</span><span class="wheel-label l4">500</span><span class="wheel-label l5">5000</span><span class="wheel-label l6">YANA</span><div class="wheel-center">★</div></div><div class="wheel-pointer"></div></div>
+          <div class="spin-copy"><span class="mini-badge">7 KUNDA 1 MARTA</span><h3>Omadingizni sinang!</h3><p>5 000 so‘m katta sovrin — 3% ehtimol.</p><button class="primary-btn" id="spinBtn">Aylantirish <span>→</span></button><small class="spin-status" id="spinStatus">Haftalik imkoniyat tayyor</small></div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="section-heading"><div><span class="section-label">FAOLLAR</span><h2>Tezkor bo‘limlar</h2><p>Kerakli sahifani tanlang</p></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="tasks"><span>📋</span><b>Topshiriqlar</b></button>
+          <button class="quick-card" data-go="referrals"><span>👥</span><b>Do‘st taklif</b></button>
+          <button class="quick-card" data-go="leaderboard"><span>🏆</span><b>TOP 100</b></button>
+          <button class="quick-card" data-go="wallet"><span>💳</span><b>Hamyon</b></button>
+        </div>
+      </section>
     </section>
 
-    <section class="balance-card">
-      <div class="balance-top">
-        <span>UMUMIY BALANS</span>
-        <span class="live-dot">● Faol</span>
-      </div>
-      <div class="balance-number">
-        <span id="balance">0</span>
-        <small>UZS</small>
-      </div>
-      <div class="balance-bottom">
-        <span>💰 Sizning hisobingiz</span>
-        <span>OsonPulTopp</span>
-      </div>
-      <div class="balance-decoration"></div>
+    <section class="page" data-page="tasks">
+      <div class="page-title"><span class="section-label">DAROMAD OLISH</span><h1>Topshiriqlar</h1><p>Vazifalarni bajaring va tekshiruvga yuboring.</p></div>
+      <div id="tasks" class="task-list"><div class="empty">Topshiriqlar yuklanmoqda...</div></div>
     </section>
 
-    <section class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-icon gold-icon">👥</div>
-        <div>
-          <small>Taklif qilinganlar</small>
-          <b id="referrals">0</b>
-        </div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-icon green-icon">🎯</div>
-        <div>
-          <small>Taklif maqsadi</small>
-          <b id="inviteCount">0/10</b>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">KUNLIK MUKOFOT</span>
-          <h2>Omad g‘ildiragi</h2>
-          <p>Har kuni bonus yutib olish imkoniyati</p>
-        </div>
-        <div class="heading-icon">🎁</div>
-      </div>
-
-      <div class="spin-card">
-        <div class="wheel-wrap">
-          <div class="wheel" id="wheel">
-            <div class="wheel-center">★</div>
-          </div>
-          <div class="wheel-pointer"></div>
-        </div>
-        <div class="spin-copy">
-          <span class="mini-badge">DAILY BONUS</span>
-          <h3>Omadingizni sinang!</h3>
-          <p>G‘ildirakni aylantiring va bonusga ega bo‘ling.</p>
-          <button class="primary-btn" id="spinBtn">Aylantirish <span>→</span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="tasksSection">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">DAROMAD OLISH</span>
-          <h2>Topshiriqlar</h2>
-          <p>Oddiy vazifalar orqali mukofot oling</p>
-        </div>
-        <div class="heading-icon">📋</div>
-      </div>
-      <div id="tasks" class="task-list">
-        <div class="empty">Topshiriqlar yuklanmoqda...</div>
-      </div>
-    </section>
-
-    <section class="section" id="invite">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">DO‘STLARINGIZ BILAN</span>
-          <h2>Do‘st taklif qiling</h2>
-          <p>Do‘stlaringizni ilovaga taklif eting</p>
-        </div>
-        <div class="heading-icon">🤝</div>
-      </div>
-
+    <section class="page" data-page="referrals">
+      <div class="page-title"><span class="section-label">DO‘STLARINGIZ BILAN</span><h1>Takliflar</h1><p>Do‘stlaringizni taklif qiling va hamjamiyatni kengaytiring.</p></div>
       <div class="invite-card">
-        <div class="invite-top">
-          <div class="invite-icon">🚀</div>
-          <div>
-            <b>Takliflar maqsadi</b>
-            <small>10 ta do‘st taklif qiling</small>
-          </div>
-        </div>
-        <div class="invite-numbers">
-          <b id="inviteCount">0</b>
-          <span>/ 10 do‘st</span>
-        </div>
+        <div class="invite-top"><div class="invite-icon">🚀</div><div><b>Takliflar maqsadi</b><small>Pul yechish uchun kamida 11 ta taklif</small></div></div>
+        <div class="invite-numbers"><b id="inviteCountDisplay">0</b><span> / 11 do‘st</span></div>
         <div class="progress-track"><i id="inviteBar"></i></div>
         <button class="primary-btn full" id="shareBtn">Do‘stni taklif qilish <span>→</span></button>
+        <div class="ref-link-row"><input id="refLink" readonly placeholder="Taklif havolangiz"><button class="secondary-btn" id="copyRefBtn">Nusxa</button></div>
+        <p class="hint">Taklif faqat yangi foydalanuvchi botga sizning havolangiz orqali birinchi marta kirganda hisoblanadi.</p>
       </div>
     </section>
 
-    <section class="section" id="wallet">
-      <div class="section-heading">
-        <div>
-          <span class="section-label">MABLAG‘LARINGIZ</span>
-          <h2>Pul yechish</h2>
-          <p>To‘lov uchun ma’lumotlarni kiriting</p>
-        </div>
-        <div class="heading-icon">💳</div>
-      </div>
-
+    <section class="page" data-page="wallet">
+      <div class="page-title"><span class="section-label">MABLAG‘LARINGIZ</span><h1>Hamyon</h1><p>Balans va pul yechish so‘rovlari.</p></div>
+      <div class="balance-card compact"><div class="balance-top"><span>MAVJUD BALANS</span><span class="live-dot">●</span></div><div class="balance-number"><span id="walletBalance">0</span><small>UZS</small></div></div>
       <div class="wallet-card">
-        <div class="wallet-secure">🔒 Xavfsiz to‘lov so‘rovi</div>
+        <div class="wallet-secure">🔒 Pul yechish so‘rovi admin tomonidan tekshiriladi</div>
         <label for="amount">Yechib olinadigan summa</label>
-        <div class="input-wrap">
-          <input id="amount" type="number" min="1" placeholder="Masalan: 10000">
-          <span>UZS</span>
-        </div>
-        <label for="card">Bank karta raqami</label>
-        <input id="card" type="text" inputmode="numeric" placeholder="8600 0000 0000 0000">
-        <p class="hint">Pul yechish uchun kamida 10 ta haqiqiy taklif qilingan do‘st talab qilinadi. So‘rov administrator tomonidan tekshiriladi.</p>
+        <div class="input-wrap"><input id="amount" type="number" min="300000" step="1000" placeholder="Masalan: 300000"><span>UZS</span></div>
+        <label for="card">Bank karta raqami</label><input id="card" type="text" inputmode="numeric" maxlength="23" placeholder="8600 0000 0000 0000">
+        <p class="hint">Minimal yechish: 300 000 so‘m. Pul yechish uchun kamida 11 ta taklif qilingan do‘st talab qilinadi.</p>
         <button class="primary-btn full" id="withdrawBtn">Pul yechish so‘rovi <span>→</span></button>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="footer-logo">OsonPulTopp</div>
-      <p>Harakat qiling. Imkoniyatlardan foydalaning.</p>
-      <small>© 2026 OsonPulTopp</small>
-    </footer>
-  </div>
+    <section class="page" data-page="leaderboard">
+      <div class="page-title"><span class="section-label">ENG FAOL FOYDALANUVCHILAR</span><h1>TOP 100 reyting</h1><p>Balans bo‘yicha eng yuqori natijalar.</p></div>
+      <div class="my-rank-card"><span>SHAXSIY O‘RNINGIZ</span><b id="rankValue">—</b><small id="rankCaption">Reyting hisoblanmoqda</small></div>
+      <div id="leaderboard" class="leader-list"><div class="empty">Reyting yuklanmoqda...</div></div>
+    </section>
 
-  <nav class="bottom-nav">
-    <a class="active" href="#"><span>⌂</span><small>Bosh sahifa</small></a>
-    <a href="#tasksSection"><span>▤</span><small>Topshiriqlar</small></a>
-    <a href="#invite"><span>♧</span><small>Takliflar</small></a>
-    <a href="#wallet"><span>▣</span><small>Hamyon</small></a>
-  </nav>
+    <section class="page" data-page="history">
+      <div class="page-title"><span class="section-label">HISOB HARAKATI</span><h1>Tranzaksiyalar</h1><p>Bonuslar, baraban yutuqlari va pul yechishlar tarixi.</p></div>
+      <div id="transactions" class="history-list"><div class="empty">Tarix yuklanmoqda...</div></div>
+    </section>
 
-  <div id="toast" class="toast"></div>
+    <section class="page" data-page="profile">
+      <div class="page-title"><span class="section-label">SHAXSIY KABINET</span><h1>Profil</h1><p>Hisobingiz holati va asosiy ko‘rsatkichlar.</p></div>
+      <div class="profile-card"><div class="profile-avatar" id="profileAvatar">O</div><b id="profileName">Foydalanuvchi</b><small id="profileId">Telegram foydalanuvchisi</small></div>
+      <div class="profile-stats"><div><small>Balans</small><b id="profileBalance">0 so‘m</b></div><div><small>Takliflar</small><b id="profileRefs">0</b></div><div><small>Reyting</small><b id="profileRank">—</b></div></div>
+      <button class="secondary-btn full" data-go="history">📜 Tranzaksiyalar tarixini ko‘rish</button>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-logo">OsonPulTopp</div><p>Harakat qiling. Imkoniyatlardan foydalaning.</p><small>© 2026 OsonPulTopp</small></footer>
+</div>
 
-  <script src="/static/app.js"></script>
+<nav class="bottom-nav" aria-label="Asosiy menyu">
+  <button class="active" data-page-link="home"><span>⌂</span><small>Bosh sahifa</small></button>
+  <button data-page-link="tasks"><span>▤</span><small>Vazifalar</small></button>
+  <button data-page-link="referrals"><span>♧</span><small>Takliflar</small></button>
+  <button data-page-link="wallet"><span>▣</span><small>Hamyon</small></button>
+  <button data-page-link="profile"><span>◉</span><small>Profil</small></button>
+</nav>
+<div id="toast" class="toast" role="status"></div>
+<script src="/static/app.js"></script>
 </body>
 </html>
