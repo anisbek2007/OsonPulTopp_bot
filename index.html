@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>Oson pul top</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark">₮</div>
+      <div><div class="brand-name">Oson pul top</div><div class="brand-sub">Harakat qiling, mukofot oling</div></div>
+      <div class="avatar" id="avatar">O</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="eyebrow">SIZNING BALANSINGIZ</div>
+        <div class="balance"><span id="balance">0</span><small>so‘m</small></div>
+        <div class="hero-bottom"><span class="coin">✦</span> Har bir vazifa — yangi imkoniyat</div>
+      </section>
+
+      <section class="quick-stats">
+        <div class="stat-card"><span class="stat-icon">👥</span><div><b id="referrals">0</b><small>Takliflar</small></div></div>
+        <div class="stat-card"><span class="stat-icon">🎁</span><div><b>Kunlik</b><small>Bonus</small></div></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><h2>Kunlik bonus</h2><p>Har kuni kirib sovg‘angizni oling</p></div><span class="section-emoji">🎡</span></div>
+        <div class="spin-card">
+          <div class="wheel" id="wheel"><div class="wheel-center">✦</div></div>
+          <div class="spin-copy"><b>Omadingizni sinab ko‘ring!</b><span>Kuniga bir marta bonus olish mumkin.</span><button class="primary-btn" id="spinBtn">Barabanni aylantirish</button></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><h2>Vazifalar</h2><p>Oddiy topshiriqlarni bajaring</p></div><span class="section-emoji">🎯</span></div>
+        <div id="tasks" class="task-list"><div class="empty">Vazifalar yuklanmoqda...</div></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><h2>Do‘stlarni taklif qiling</h2><p>Pul yechish uchun 10 ta haqiqiy taklif talab qilinadi</p></div><span class="section-emoji">🤝</span></div>
+        <div class="invite-card"><div class="invite-progress"><div><b id="inviteCount">0/10</b><span>takliflar</span></div><div class="progress-track"><i id="inviteBar"></i></div></div><button class="secondary-btn" id="shareBtn">Do‘stni taklif qilish ↗</button></div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading"><div><h2>Hamyon</h2><p>Balansingizni yechish uchun so‘rov yuboring</p></div><span class="section-emoji">💳</span></div>
+        <div class="wallet-card">
+          <label for="amount">Yechiladigan miqdor (so‘m)</label><input id="amount" type="number" min="10000" placeholder="Masalan: 20000">
+          <label for="card">Uzcard / Humo karta raqami</label><input id="card" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000">
+          <button class="primary-btn full" id="withdrawBtn">Pul yechish so‘rovini yuborish</button>
+          <small class="hint">So‘rov admin tomonidan tekshiriladi. To‘lov tasdiqlangandan keyin amalga oshiriladi.</small>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <a class="active" href="#top"><span>⌂</span>Bosh sahifa</a>
+      <a href="#tasks"><span>◈</span>Vazifalar</a>
+      <a href="#wallet"><span>▣</span>Hamyon</a>
+    </nav>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
