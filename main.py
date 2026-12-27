@@ -305,13 +305,19 @@ def spin():
     return jsonify(result=result, reward=reward, extra=(result == "extra"), message=message)
 
 
+
 @app.get("/api/referral")
 def referral():
     user = get_user()
     if not user:
         return unauthorized()
+
     bot_username = os.getenv("BOT_USERNAME", "OsonPulTopp_bot").lstrip("@")
-    return jsonify(link=f"https://t.me/{bot_username}?start=ref_{user['id']}")
+    user_id = user["user_id"]
+
+    link = f"https://t.me/{bot_username}?start=ref_{user_id}"
+    return jsonify(link=link)
+
 
 
 @app.get("/api/leaderboard")
